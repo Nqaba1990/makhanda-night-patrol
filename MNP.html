@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Makhanda Night Patrol</title>
+  <style>
+    body { margin:0; font-family:Arial, sans-serif; background:#f4f4f4; color:#333; text-align:center; scroll-behavior:smooth; }
+    nav { position:fixed; top:0; left:0; right:0; background:#222; color:#fff; display:flex; justify-content:center; gap:20px; padding:12px 10px; z-index:1000; box-shadow:0 2px 6px rgba(0,0,0,0.3); }
+    nav a { color:#fff; text-decoration:none; font-weight:bold; }
+    nav a:hover { color:#ffd700; }
+
+    .hero { background:url('grahamstown.jpg') no-repeat center center; background-size:cover; height:400px; display:flex; align-items:center; justify-content:center; position:relative; margin-top:56px; }
+    .hero::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,0.45); }
+    .hero-content { position:relative; z-index:1; color:#fff; text-align:center; padding: 0 20px; }
+    .logo { max-width:150px; margin-bottom:10px; display:block; margin-left:auto; margin-right:auto; }
+    h1 { font-size:2.2rem; margin:0; text-shadow:2px 2px 6px rgba(0,0,0,0.7); }
+    h2 { color:#ffd700; margin-top:10px; font-size:1.25rem; text-shadow:1px 1px 4px rgba(0,0,0,0.7); }
+    p.lead { max-width:700px; margin:15px auto; font-size:1.05rem; }
+
+    .btn { margin-top:16px; padding:10px 20px; font-size:1rem; background:#e74c3c; color:#fff; border-radius:8px; text-decoration:none; display:inline-block; }
+    .btn:hover { background:#c0392b; }
+
+    .section { padding:60px 20px; max-width:1000px; margin:0 auto; text-align:left; }
+
+    .contacts { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:20px; }
+    .contact-card { background:#fff; padding:18px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.08); }
+    .contact-card h3 { margin:0 0 6px; color:#e67e22; }
+    .contact-card a { display:block; color:#d9534f; text-decoration:none; margin-top:6px; font-weight:700; }
+    .contact-card a:hover { text-decoration:underline; }
+
+    form { display:flex; flex-direction:column; gap:12px; }
+    input, textarea { padding:10px; border-radius:6px; border:1px solid #ccc; font-size:1rem; width:100%; box-sizing:border-box; }
+    textarea { min-height:120px; resize:vertical; }
+    button[type="button"], button[type="submit"] { padding:12px; border-radius:6px; border:none; cursor:pointer; font-size:1rem; }
+    button[type="button"] { background:#3498db; color:#fff; }
+    button[type="submit"] { background:#27ae60; color:#fff; }
+    button:hover { opacity:0.95; }
+
+    .whatsapp-float { position:fixed; bottom:20px; right:20px; background:#25d366; color:#fff; width:60px; height:60px; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:28px; box-shadow:0 2px 8px rgba(0,0,0,0.3); z-index:1100; text-decoration:none; }
+    .whatsapp-float:hover { background:#128c7e; }
+
+    @media (max-width:600px) {
+      h1 { font-size:1.6rem; }
+      .hero { height:300px; }
+      nav { gap:10px; padding:10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#emergency">Emergency Contacts</a>
+    <a href="#report">Report</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero" role="banner">
+    <div class="hero-content">
+      <img src="logo.png" alt="Makhanda Night Patrol Logo" class="logo" />
+      <h1>Makhanda Night Patrol</h1>
+      <h2>Community Safety & Crime Prevention</h2>
+      <p class="lead">Protecting our community through vigilance, cooperation, and rapid response. Report incidents, access emergency services, and stay informed.</p>
+      <a class="btn" href="#report">🚨 Report Incident</a>
+    </div>
+  </header>
+
+  <section id="about" class="section">
+    <h2>About Us</h2>
+    <p>Makhanda Night Patrol is a community-driven initiative committed to keeping our neighborhoods safe. We work with residents, local authorities, and emergency services.</p>
+  </section>
+
+  <section id="emergency" class="section">
+    <h2>Emergency Contacts</h2>
+    <p style="text-align:center;">Quick access to essential emergency services in Makhanda. Tap any number to call immediately.</p>
+    <div class="contacts">
+      <div class="contact-card">
+        <h3>SAPS Grahamstown</h3>
+        <p>Police Station</p>
+        <a href="tel:0466039152">046 603 9152</a>
+        <a href="tel:0466039153">046 603 9153</a>
+      </div>
+      <div class="contact-card">
+        <h3>Settlers Hospital</h3>
+        <p>Emergency Department</p>
+        <a href="tel:0466025000">046 602 5000</a>
+      </div>
+      <div class="contact-card">
+        <h3>Fire Department</h3>
+        <p>Grahamstown Fire Station</p>
+        <a href="tel:0466222923">046 622 2923</a>
+      </div>
+      <div class="contact-card">
+        <h3>Hi-Tec Security</h3>
+        <p>Control Room</p>
+        <a href="tel:0466361660">046 636 1660</a>
+      </div>
+      <div class="contact-card">
+        <h3>Rhodes University</h3>
+        <p>On-Campus Emergency</p>
+        <a href="tel:0466038999">046 603 8999</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="report" class="section">
+    <h2>Report an Incident</h2>
+    <form id="report-form" onsubmit="sendWhatsApp(event)">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="tel" id="phone" placeholder="Your Phone Number" required>
+      <input type="text" id="incident" placeholder="Type of Incident" required>
+      <textarea id="details" placeholder="Describe the incident..." required></textarea>
+      <input type="text" id="location" placeholder="Location (or use button below)">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" onclick="getLocation()">📍 Use My Location</button>
+        <button type="submit">Submit Report via WhatsApp</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p><strong>Email:</strong> makhandanightpatrol@sikhulilesolutions.co.za</p>
+    <p><strong>Phone:</strong> +27 71 234 5678</p>
+    <p><strong>Address:</strong> Makhanda, Eastern Cape, South Africa</p>
+  </section>
+
+  <!-- Floating WhatsApp button (fallback link + JS handler) -->
+  <a id="whatsappFloat" class="whatsapp-float" href="https://wa.me/27717147278" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">💬</a>
+
+  <script>
+    // === ADMIN WHATSAPP NUMBER (digits only) ===
+    const adminNumber = '27717147278'; // <-- your number (converted from +27 71 714 7278)
+
+    function isValidWhatsAppNumber(num) {
+      return /^\d{8,15}$/.test(num);
+    }
+
+    function openWhatsAppDefault(e) {
+      e && e.preventDefault();
+      const shortMsg = 'Hello, I need assistance from Makhanda Night Patrol.';
+      const clean = (adminNumber || '').replace(/\D/g,'');
+      if (!isValidWhatsAppNumber(clean)) {
+        alert('Admin WhatsApp number is not configured or invalid. Please contact the site admin.');
+        return;
+      }
+      const url = `https://wa.me/${clean}?text=${encodeURIComponent(shortMsg)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    // geolocation
+    function getLocation() {
+      if (!navigator.geolocation) {
+        alert('Geolocation is not supported by your browser');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(function(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        document.getElementById('location').value = `https://maps.google.com/?q=${lat},${lon}`;
+      }, function(err){
+        alert('Unable to access your location: ' + err.message);
+      }, {timeout:10000});
+    }
+
+    // send form -> WhatsApp
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      const cleanAdmin = (adminNumber || '').replace(/\D/g,'');
+      if (!isValidWhatsAppNumber(cleanAdmin)) {
+        alert('Admin WhatsApp number is not configured or invalid. Please contact the site admin.');
+        return;
+      }
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const incident = document.getElementById('incident').value.trim();
+      const details = document.getElementById('details').value.trim();
+      const location = document.getElementById('location').value.trim();
+
+      const message = [
+        '🚨 Incident Report:',
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Incident: ${incident}`,
+        `Details: ${details}`,
+        `Location: ${location}`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${cleanAdmin}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener');
+    }
+
+    // attach click handler to floating button to open default message (if JS present)
+    document.getElementById('whatsappFloat').addEventListener('click', openWhatsAppDefault);
+  </script>
+</body>
+</html>
